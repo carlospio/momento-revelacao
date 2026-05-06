@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chá revelação — Um novo amor está chegando</title>
+  <meta name="description" content="Palpites, recados e contagem para o chá revelação. Participe antes da live!" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            blush: '#fdf2f8',
+            skysoft: '#f0f9ff',
+            boy: '#7eb8da',
+            boydeep: '#4a90c2',
+            girl: '#e8a4b8',
+            girldeep: '#d4728e',
+            cream: '#faf8f5',
+            paper: '#fffefb',
+            ink: '#3d3a45',
+            mist: '#8b8698',
+            gold: '#c9a962',
+            goldsoft: '#e8dcc4',
+          },
+          boxShadow: {
+            card: '0 32px 64px -16px rgba(61, 58, 69, 0.14), 0 0 0 1px rgba(255,255,255,0.75), inset 0 1px 0 rgba(255,255,255,0.9)',
+            glow: '0 0 48px rgba(232, 164, 184, 0.22)',
+            lift: '0 12px 32px -8px rgba(61, 58, 69, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet" />
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.92; transform: scale(1.02); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .animate-float { animation: float 5s ease-in-out infinite; }
+    .animate-float-delay { animation: float 6s ease-in-out infinite 0.5s; }
+    .animate-pulse-soft { animation: pulse-soft 3s ease-in-out infinite; }
+    .btn-vote {
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+    .btn-vote:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.02);
+      filter: brightness(1.05);
+    }
+    .btn-vote:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+    #toast {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #confetti-canvas {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+    }
+    .invite-shell {
+      background: linear-gradient(165deg, rgba(255,254,251,0.97) 0%, rgba(255,255,255,0.88) 45%, rgba(250,248,245,0.92) 100%);
+    }
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 169, 98, 0.45), transparent);
+    }
+    #comment-list {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(61, 58, 69, 0.2) transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-cream via-blush/30 to-skysoft/50 font-sans text-ink antialiased selection:bg-girl/25 selection:text-ink">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="relative min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+    <!-- Decoração de fundo -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-girl/15 blur-3xl animate-pulse-soft"></div>
+      <div class="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-boy/15 blur-3xl animate-pulse-soft" style="animation-delay: 1s;"></div>
+      <div class="absolute top-1/3 left-1/4 h-3 w-3 rounded-full bg-girldeep/30 animate-float"></div>
+      <div class="absolute top-1/4 right-1/3 h-2 w-2 rounded-full bg-boydeep/35 animate-float-delay"></div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-xl">
+      <article class="invite-shell rounded-[2rem] backdrop-blur-md shadow-card border border-white/90 px-6 py-9 sm:px-12 sm:py-11 text-center ring-1 ring-goldsoft/30">
+        <div class="ornament-line w-24 mx-auto mb-6" aria-hidden="true"></div>
+        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-mist mb-3">Chá revelação</p>
+        <h1 class="font-display text-[2.1rem] sm:text-5xl font-semibold text-ink leading-[1.12] mb-2">
+          Menino ou menina?<br />
+          <span class="text-[1.65rem] sm:text-4xl font-medium text-ink/88">O coração já sabe —<span class="italic text-girldeep/90"> quase</span>.</span>
+        </h1>
+        <p class="text-mist text-[15px] sm:text-base mt-5 max-w-md mx-auto leading-relaxed">
+          Antes da live, contamos com o seu palpite e com um carinho em forma de recado. Cada participação deixa este momento ainda mais especial.
+        </p>
+
+        <!-- Contagem regressiva -->
+        <div class="mt-9 rounded-2xl bg-gradient-to-br from-white/90 via-skysoft/50 to-blush/40 px-5 py-5 border border-white/80 shadow-lift text-center">
+          <p class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-ink/40 mb-1">Falta pouco</p>
+          <p class="font-display text-lg sm:text-xl text-ink/80 font-medium mb-3">Contagem para a revelação</p>
+          <div id="countdown" class="font-display text-3xl sm:text-4xl font-semibold tabular-nums text-ink tracking-tight">
+            — : — : — : —
+          </div>
+          <p id="countdown-label" class="text-sm text-mist mt-2"></p>
+        </div>
+
+        <!-- Transmissão -->
+        <div class="mt-6">
+          <a id="watch-btn" role="button" tabindex="0" class="inline-flex items-center justify-center gap-2.5 w-full min-h-[52px] px-7 py-3.5 rounded-2xl font-semibold text-[15px] transition-all duration-300 shadow-md">
+            <span class="text-lg" aria-hidden="true">✦</span>
+            <span id="watch-label">Entrar na transmissão</span>
+          </a>
+          <p id="watch-hint" class="text-xs text-mist mt-2.5 leading-relaxed max-w-sm mx-auto"></p>
+        </div>
+
+        <div class="flex items-center gap-4 my-10">
+          <span class="h-px flex-1 bg-gradient-to-r from-transparent to-ink/10" aria-hidden="true"></span>
+          <span class="text-gold text-xs" aria-hidden="true">✿</span>
+          <span class="h-px flex-1 bg-gradient-to-l from-transparent to-ink/10" aria-hidden="true"></span>
+        </div>
+
+        <!-- Votação -->
+        <div class="text-center mb-2">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-ink/38">Palpite coletivo</p>
+          <p class="font-display text-xl sm:text-2xl text-ink mt-1.5">Em qual time você está?</p>
+          <p class="text-sm text-mist mt-2 max-w-sm mx-auto">Um voto por aparelho — vale torcer, rir e tentar adivinhar.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+          <button type="button" id="vote-boy" class="btn-vote group relative overflow-hidden rounded-2xl bg-gradient-to-br from-boy via-boy to-boydeep text-white py-7 px-4 shadow-lg shadow-boydeep/20 ring-1 ring-white/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-boydeep focus-visible:ring-offset-2">
+            <span class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true"></span>
+            <span class="relative z-10 text-3xl block mb-1.5 drop-shadow-sm" aria-hidden="true">💙</span>
+            <span class="relative z-10 font-display text-xl font-semibold tracking-wide">Time azul</span>
+            <span class="relative z-10 text-xs text-white/85 mt-0.5 block font-sans font-medium">Menino</span>
+          </button>
+          <button type="button" id="vote-girl" class="btn-vote group relative overflow-hidden rounded-2xl bg-gradient-to-br from-girl via-girl to-girldeep text-white py-7 px-4 shadow-lg shadow-girldeep/20 ring-1 ring-white/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-girldeep focus-visible:ring-offset-2">
+            <span class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true"></span>
+            <span class="relative z-10 text-3xl block mb-1.5 drop-shadow-sm" aria-hidden="true">💖</span>
+            <span class="relative z-10 font-display text-xl font-semibold tracking-wide">Time rosa</span>
+            <span class="relative z-10 text-xs text-white/85 mt-0.5 block font-sans font-medium">Menina</span>
+          </button>
+        </div>
+
+        <div id="toast" class="mt-6 mx-auto max-w-md rounded-full bg-blush/90 border border-girl/25 px-4 py-2.5 opacity-0 translate-y-2 pointer-events-none text-sm font-semibold text-girldeep shadow-sm" aria-live="polite"></div>
+
+        <!-- Resultados -->
+        <div class="mt-9 space-y-4 text-left rounded-2xl bg-white/50 border border-ink/5 px-4 py-5 sm:px-5">
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-ink/35">Placar dos palpites</p>
+              <p class="text-sm text-mist mt-0.5">Atualizado em tempo quase real</p>
+            </div>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-ink/75">Azul <span id="pct-boy" class="font-bold text-boydeep tabular-nums">0%</span></span>
+            <span class="text-ink/75">Rosa <span id="pct-girl" class="font-bold text-girldeep tabular-nums">0%</span></span>
+          </div>
+          <div class="h-3.5 rounded-full bg-ink/[0.07] overflow-hidden flex shadow-inner">
+            <div id="bar-boy" class="h-full rounded-l-full bg-gradient-to-r from-boy to-boydeep transition-all duration-700 ease-out min-w-0" style="width: 50%"></div>
+            <div id="bar-girl" class="h-full rounded-r-full bg-gradient-to-r from-girl to-girldeep transition-all duration-700 ease-out min-w-0" style="width: 50%"></div>
+          </div>
+          <p class="text-center text-sm text-mist">
+            <span id="count-boy">0</span> palpites azul · <span id="count-girl">0</span> palpites rosa
+          </p>
+        </div>
+
+        <p id="already-msg" class="mt-5 text-sm text-mist hidden leading-relaxed max-w-sm mx-auto">Seu palpite já está guardado com carinho neste navegador. Obrigado por celebrar com a gente.</p>
+        <p id="api-hint" class="mt-3 text-xs text-red-600/85 hidden leading-relaxed max-w-sm mx-auto">Não conseguimos falar com o servidor. Se estiver testando no computador, abra pelo endereço do site (por exemplo o link do XAMPP), não pelo arquivo direto.</p>
+
+        <div class="flex items-center gap-4 my-10">
+          <span class="h-px flex-1 bg-gradient-to-r from-transparent to-ink/10" aria-hidden="true"></span>
+          <span class="text-gold text-xs" aria-hidden="true">✿</span>
+          <span class="h-px flex-1 bg-gradient-to-l from-transparent to-ink/10" aria-hidden="true"></span>
+        </div>
+
+        <!-- Livro de recados -->
+        <div class="text-left">
+          <div class="text-center mb-5">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-ink/38">Livro de recados</p>
+            <p class="font-display text-xl sm:text-2xl text-ink mt-1.5">Um beijo virtual em palavras</p>
+            <p class="text-sm text-mist mt-2 max-w-md mx-auto">Seu nome é suficiente; se quiser, acrescente uma mensagem — será lida com muito amor.</p>
+          </div>
+          <form id="comment-form" class="space-y-3">
+            <div>
+              <label for="comment-name" class="block text-xs font-semibold text-ink/50 mb-1.5 ml-0.5">Como podemos te chamar?</label>
+              <input id="comment-name" name="name" type="text" maxlength="80" required placeholder="Ex.: Tia Helena, primo João…"
+                class="w-full rounded-xl border border-ink/10 bg-paper/90 px-4 py-3.5 text-sm text-ink placeholder:text-ink/30 shadow-sm focus:border-girldeep/35 focus:outline-none focus:ring-2 focus:ring-girldeep/15" />
+            </div>
+            <div>
+              <label for="comment-message" class="block text-xs font-semibold text-ink/50 mb-1.5 ml-0.5">Mensagem <span class="font-normal text-mist">(opcional)</span></label>
+              <textarea id="comment-message" name="message" rows="3" maxlength="500" placeholder="Um desejo, uma lembrança ou só um ‘estamos com vocês’…"
+                class="w-full rounded-xl border border-ink/10 bg-paper/90 px-4 py-3.5 text-sm text-ink placeholder:text-ink/30 shadow-sm focus:border-girldeep/35 focus:outline-none focus:ring-2 focus:ring-girldeep/15 resize-y min-h-[96px]"></textarea>
+            </div>
+            <button type="submit" id="comment-submit"
+              class="w-full rounded-xl bg-gradient-to-r from-ink to-ink/95 text-white py-3.5 text-sm font-semibold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:hover:translate-y-0">
+              Publicar no mural
+            </button>
+          </form>
+          <div class="mt-8">
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/35 mb-3 text-center">Mural da família</p>
+            <ul id="comment-list" class="space-y-3 max-h-80 overflow-y-auto pr-1 text-sm"></ul>
+            <p id="comment-empty" class="text-sm text-mist text-center py-8 border border-dashed border-ink/10 rounded-2xl bg-white/30">O mural ainda está esperando o primeiro recado. Seja você quem abre essa página com amor.</p>
+          </div>
+        </div>
+        <div class="ornament-line w-24 mx-auto mt-10" aria-hidden="true"></div>
+      </article>
+
+      <p class="text-center text-xs text-mist/90 mt-8 tracking-wide">Feito com carinho para dividir este dia · Chá revelação</p>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Ajuste a data do evento (ano, mês 1–12, dia)
+      var EVENT_YEAR = 2026;
+      var EVENT_MONTH = 5; // maio
+      var EVENT_DAY = 6;
+      var REVEAL_HOUR = 19;
+      var REVEAL_MINUTE = 30;
+      var LINK_RELEASE_HOUR = 19;
+      var LINK_RELEASE_MINUTE = 0;
+
+      var MEET_URL = 'https://meet.google.com/dbg-pksq-num';
+      var API = 'api.php';
+      var serverVoted = false;
+
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function getRevealDate() {
+        return new Date(EVENT_YEAR, EVENT_MONTH - 1, EVENT_DAY, REVEAL_HOUR, REVEAL_MINUTE, 0, 0);
+      }
+
+      function getLinkReleaseDate() {
+        return new Date(EVENT_YEAR, EVENT_MONTH - 1, EVENT_DAY, LINK_RELEASE_HOUR, LINK_RELEASE_MINUTE, 0, 0);
+      }
+
+      function applyCounts(counts) {
+        var total = counts.boy + counts.girl;
+        var pctBoy = total === 0 ? 50 : Math.round((counts.boy / total) * 100);
+        var pctGirl = total === 0 ? 50 : 100 - pctBoy;
+
+        document.getElementById('count-boy').textContent = String(counts.boy);
+        document.getElementById('count-girl').textContent = String(counts.girl);
+        document.getElementById('pct-boy').textContent = pctBoy + '%';
+        document.getElementById('pct-girl').textContent = pctGirl + '%';
+        document.getElementById('bar-boy').style.width = pctBoy + '%';
+        document.getElementById('bar-girl').style.width = pctGirl + '%';
+      }
+
+      function setVoteButtonsState(voted) {
+        serverVoted = voted;
+        document.getElementById('vote-boy').disabled = voted;
+        document.getElementById('vote-girl').disabled = voted;
+        document.getElementById('already-msg').classList.toggle('hidden', !voted);
+      }
+
+      function formatCommentTime(ts) {
+        var d = new Date(ts * 1000);
+        return pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
+      }
+
+      function renderComments(list) {
+        var ul = document.getElementById('comment-list');
+        var empty = document.getElementById('comment-empty');
+        ul.innerHTML = '';
+        if (!list || list.length === 0) {
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        for (var i = 0; i < list.length; i++) {
+          var c = list[i];
+          var li = document.createElement('li');
+          li.className =
+            'rounded-xl border border-ink/[0.07] border-l-4 border-l-gold/65 bg-paper/85 px-4 py-3 text-left shadow-sm';
+          var nameEl = document.createElement('p');
+          nameEl.className = 'font-display font-semibold text-ink text-base';
+          nameEl.textContent = c.name;
+          li.appendChild(nameEl);
+          if (c.message && String(c.message).trim() !== '') {
+            var msgEl = document.createElement('p');
+            msgEl.className = 'text-mist text-sm mt-1.5 leading-relaxed whitespace-pre-wrap';
+            msgEl.textContent = c.message;
+            li.appendChild(msgEl);
+          }
+          var meta = document.createElement('p');
+          meta.className = 'text-[10px] text-ink/30 mt-2 font-medium uppercase tracking-wider';
+          meta.textContent = formatCommentTime(Number(c.created_at));
+          li.appendChild(meta);
+          ul.appendChild(li);
+        }
+      }
+
+      function refreshStats() {
+        return fetch(API + '?action=stats', { credentials: 'same-origin' })
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (data) {
+            document.getElementById('api-hint').classList.add('hidden');
+            if (!data.ok) return;
+            applyCounts(data.counts);
+            setVoteButtonsState(!!data.alreadyVoted);
+            renderComments(data.comments);
+          })
+          .catch(function () {
+            document.getElementById('api-hint').classList.remove('hidden');
+          });
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      function fireConfetti() {
+        var canvas = document.getElementById('confetti-canvas');
+        var ctx = canvas.getContext('2d');
+        var w = (canvas.width = window.innerWidth);
+        var h = (canvas.height = window.innerHeight);
+        var pieces = [];
+        var colors = ['#7eb8da', '#4a90c2', '#e8a4b8', '#d4728e', '#faf8f5', '#c4b5fd', '#fde68a'];
+        for (var i = 0; i < 80; i++) {
+          pieces.push({
+            x: Math.random() * w,
+            y: Math.random() * -h * 0.5,
+            r: 4 + Math.random() * 6,
+            vy: 2 + Math.random() * 4,
+            vx: (Math.random() - 0.5) * 3,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.2,
+            c: colors[Math.floor(Math.random() * colors.length)],
+          });
+        }
+        var start = performance.now();
+        function frame(now) {
+          var t = now - start;
+          ctx.clearRect(0, 0, w, h);
+          for (var j = 0; j < pieces.length; j++) {
+            var p = pieces[j];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vr;
+            p.vy += 0.08;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.c;
+            ctx.globalAlpha = Math.max(0, 1 - t / 3500);
+            ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+            ctx.restore();
+          }
+          if (t < 3200) requestAnimationFrame(frame);
+          else ctx.clearRect(0, 0, w, h);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function onVote(isBoy) {
+        if (serverVoted) return;
+        fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ action: 'vote', choice: isBoy ? 'boy' : 'girl' }),
+        })
+          .then(function (r) {
+            return r.json().then(function (body) {
+              return { status: r.status, body: body };
+            });
+          })
+          .then(function (res) {
+            document.getElementById('api-hint').classList.add('hidden');
+            if (res.body.counts) applyCounts(res.body.counts);
+            if (res.status === 409) {
+              setVoteButtonsState(true);
+              showToast('Esse aparelho já guardou um palpite — obrigado por participar!');
+              return;
+            }
+            if (!res.body.ok) {
+              showToast('Ops — não rolou agora. Pode tentar de novo daqui a pouquinho?');
+              return;
+            }
+            setVoteButtonsState(true);
+            showToast('Palpite registrado! Você faz parte desse momento ✨');
+            fireConfetti();
+          })
+          .catch(function () {
+            document.getElementById('api-hint').classList.remove('hidden');
+            showToast('Parece que estamos offline. Confira sua internet ou o endereço do site.');
+          });
+      }
+
+      document.getElementById('vote-boy').addEventListener('click', function () {
+        onVote(true);
+      });
+      document.getElementById('vote-girl').addEventListener('click', function () {
+        onVote(false);
+      });
+
+      function tickCountdown() {
+        var target = getRevealDate();
+        var now = new Date();
+        var diff = target - now;
+        var el = document.getElementById('countdown');
+        var label = document.getElementById('countdown-label');
+
+        if (diff <= 0) {
+          el.textContent = 'Chegou a hora ✨';
+          label.textContent = 'A revelação está no ar — conecte-se com a gente';
+          return;
+        }
+
+        var s = Math.floor(diff / 1000);
+        var days = Math.floor(s / 86400);
+        var h = Math.floor((s % 86400) / 3600);
+        var m = Math.floor((s % 3600) / 60);
+        var sec = s % 60;
+
+        if (days > 0) {
+          el.textContent = days + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's';
+        } else {
+          el.textContent = pad(h) + ' : ' + pad(m) + ' : ' + pad(sec);
+        }
+        label.textContent =
+          'Para as ' + pad(REVEAL_HOUR) + 'h' + pad(REVEAL_MINUTE) + ', quando o mistério acaba (e o coração explode de felicidade).';
+      }
+
+      function updateWatchButton() {
+        var now = new Date();
+        var release = getLinkReleaseDate();
+        var btn = document.getElementById('watch-btn');
+        var hint = document.getElementById('watch-hint');
+        var label = document.getElementById('watch-label');
+
+        if (now >= release) {
+          btn.href = MEET_URL;
+          btn.target = '_blank';
+          btn.rel = 'noopener noreferrer';
+          btn.setAttribute('aria-disabled', 'false');
+          btn.className =
+            'inline-flex items-center justify-center gap-2.5 w-full min-h-[52px] px-7 py-3.5 rounded-2xl font-semibold text-[15px] transition-all duration-300 shadow-lg bg-gradient-to-r from-ink via-ink to-ink/95 text-white hover:shadow-xl hover:-translate-y-0.5 ring-1 ring-white/20';
+          label.textContent = 'Assistir ao vivo no Meet';
+          hint.textContent = 'Abre em uma nova aba — ajuste o volume e prepare o coração.';
+        } else {
+          btn.removeAttribute('href');
+          btn.removeAttribute('target');
+          btn.removeAttribute('rel');
+          btn.setAttribute('aria-disabled', 'true');
+          btn.className =
+            'inline-flex items-center justify-center gap-2.5 w-full min-h-[52px] px-7 py-3.5 rounded-2xl font-semibold text-[15px] transition-all duration-300 bg-ink/[0.08] text-ink/45 cursor-not-allowed border border-ink/[0.06]';
+          label.textContent = 'Transmissão — em breve';
+          var until = release - now;
+          var hm = Math.floor(until / 60000);
+          var hs = Math.floor((until % 60000) / 1000);
+          hint.textContent =
+            'O link abre às ' +
+            pad(LINK_RELEASE_HOUR) +
+            'h' +
+            pad(LINK_RELEASE_MINUTE) +
+            '. Faltam ' +
+            pad(Math.floor(hm / 60)) +
+            'h ' +
+            pad(hm % 60) +
+            'm ' +
+            pad(hs) +
+            's — até lá, aproveite para deixar seu palpite e seu recado.';
+        }
+      }
+
+      var watchBtn = document.getElementById('watch-btn');
+      watchBtn.addEventListener('click', function (e) {
+        var h = watchBtn.getAttribute('href');
+        if (!h || h === '#') e.preventDefault();
+      });
+
+      document.getElementById('comment-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nameIn = document.getElementById('comment-name');
+        var msgIn = document.getElementById('comment-message');
+        var btn = document.getElementById('comment-submit');
+        var name = (nameIn.value || '').trim();
+        var message = (msgIn.value || '').trim();
+        if (!name) return;
+        btn.disabled = true;
+        fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ action: 'comment', name: name, message: message }),
+        })
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (data) {
+            document.getElementById('api-hint').classList.add('hidden');
+            if (data.ok && data.comments) {
+              renderComments(data.comments);
+              nameIn.value = '';
+              msgIn.value = '';
+              showToast('Recado no mural! Obrigado por escrever com o coração 💌');
+            } else {
+              showToast('Não deu certo agora — confira o nome e tente outra vez.');
+            }
+          })
+          .catch(function () {
+            document.getElementById('api-hint').classList.remove('hidden');
+            showToast('Parece que estamos offline. Confira sua internet ou o endereço do site.');
+          })
+          .finally(function () {
+            btn.disabled = false;
+          });
+      });
+
+      tickCountdown();
+      updateWatchButton();
+      refreshStats();
+
+      setInterval(tickCountdown, 1000);
+      setInterval(updateWatchButton, 1000);
+      setInterval(refreshStats, 5000);
+
+      window.addEventListener('resize', function () {
+        var c = document.getElementById('confetti-canvas');
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+      });
+    })();
+  </script>
+</body>
+</html>
